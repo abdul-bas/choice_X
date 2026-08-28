@@ -47,7 +47,7 @@ Future<BrandModel?> addBrand(String name, String url) async {
 
   } catch (e) {
     message = 'Failed to add brand! $e';
-    icon = Icons.error;
+    icon = Icons.error; 
     color = Colors.red;
   }
 

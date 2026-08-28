@@ -30,7 +30,11 @@ class OrderDetailsProvider extends ChangeNotifier {
   bool isLoading = false;
   int _todayRevenue = 0, _weeklyRevenue = 0;
   int _todayOrders = 0, _weeklyOrders = 0;
+  int _monthlyRevenue = 0;
+  int _monthlyOrders = 0;
 
+  int get monthlyOrders => _monthlyOrders;
+  int get monthlyRevenue => _monthlyRevenue;
   int get todayRevenue => _todayRevenue;
   int get weeklyRevenue => _weeklyRevenue;
   int get todayOrders => _todayOrders;
@@ -143,8 +147,13 @@ class OrderDetailsProvider extends ChangeNotifier {
     switch (filter) {
       case 'Today':
         return _todayRevenue;
+
       case 'This Week':
         return _weeklyRevenue;
+
+      case 'This Month':
+        return _monthlyRevenue;
+
       default:
         return _totalRevenue;
     }
@@ -154,8 +163,13 @@ class OrderDetailsProvider extends ChangeNotifier {
     switch (filter) {
       case 'Today':
         return _todayOrders;
+
       case 'This Week':
         return _weeklyOrders;
+
+      case 'This Month':
+        return _monthlyOrders;
+
       default:
         return _totalOrder;
     }
@@ -209,14 +223,18 @@ class OrderDetailsProvider extends ChangeNotifier {
       final startOfWeek = startOfToday.subtract(
         Duration(days: now.weekday - 1),
       );
-
+      final startOfMonth = DateTime(
+        now.year,
+        now.month,
+        1,
+      );
       final data = await OrdersOprations().firestore.collection('orders').get();
 
       _allOrders = data.docs.map((e) => OrderModel.fromMap(e.data())).toList();
-
+      _monthlyOrders = 0;
       _totalOrder = 0;
       _totalRevenue = 0;
-
+      _monthlyRevenue = 0;
       _todayOrders = 0;
       _weeklyOrders = 0;
 
@@ -258,7 +276,7 @@ class OrderDetailsProvider extends ChangeNotifier {
         final isToday = !orderDate.isBefore(startOfToday);
 
         final isThisWeek = !orderDate.isBefore(startOfWeek);
-
+        final isThisMonth = !orderDate.isBefore(startOfMonth);
         _totalOrder++;
         _totalRevenue += orderAmount;
 
@@ -273,7 +291,9 @@ class OrderDetailsProvider extends ChangeNotifier {
           _weeklyOrders++;
           _weeklyRevenue += orderAmount;
         }
-
+        if (isThisMonth) {
+          _monthlyRevenue += orderAmount;
+        }
         switch (order.itemStatus.toLowerCase().trim()) {
           case 'pending':
           case 'order placed':
@@ -285,6 +305,10 @@ class OrderDetailsProvider extends ChangeNotifier {
 
             if (isThisWeek) {
               _weekPlaced++;
+            }
+            if (isThisMonth) {
+              _monthlyOrders++;
+              _monthlyRevenue++;
             }
 
             break;
@@ -299,6 +323,10 @@ class OrderDetailsProvider extends ChangeNotifier {
             if (isThisWeek) {
               _weekConfirmed++;
             }
+             if (isThisMonth) {
+              _monthlyOrders++;
+              _monthlyRevenue++;
+            }
 
             break;
 
@@ -311,6 +339,10 @@ class OrderDetailsProvider extends ChangeNotifier {
 
             if (isThisWeek) {
               _weekProcessing++;
+            }
+             if (isThisMonth) {
+              _monthlyOrders++;
+              _monthlyRevenue++;
             }
 
             break;
@@ -325,7 +357,10 @@ class OrderDetailsProvider extends ChangeNotifier {
             if (isThisWeek) {
               _weekOutForDelivery++;
             }
-
+ if (isThisMonth) {
+              _monthlyOrders++;
+              _monthlyRevenue++;
+            }
             break;
 
           case 'delivered':
@@ -338,7 +373,10 @@ class OrderDetailsProvider extends ChangeNotifier {
             if (isThisWeek) {
               _weekDelivered++;
             }
-
+ if (isThisMonth) {
+              _monthlyOrders++;
+              _monthlyRevenue++;
+            }
             break;
         }
 
@@ -351,7 +389,10 @@ class OrderDetailsProvider extends ChangeNotifier {
 
           if (isThisWeek) {
             _weekCancelled++;
-          }
+          } if (isThisMonth) {
+              _monthlyOrders++;
+              _monthlyRevenue++;
+            }
         }
       }
 

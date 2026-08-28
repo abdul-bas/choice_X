@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
 class DashboardFilterProvider extends ChangeNotifier {
-  static const List<String> statFilters = ['Today', 'This Week', 'This Month'];
+  static const List<String> statFilters = ['Today', 'This Week', 'This Month','All'];
 
-  String _statFilter = 'This Month';
+  String _statFilter = 'All';
   String get statFilter => _statFilter;
 
   void selectStatFilter(String f) {
@@ -15,10 +15,11 @@ class DashboardFilterProvider extends ChangeNotifier {
   static const List<String> orderStatusFilters = [
     'Today',
     'This Week',
-    'This Month'
+    'This Month',
+    'All'
   ];
 
-  String _orderStatusFilter = 'This Month';
+  String _orderStatusFilter = 'All';
   String get orderStatusFilter => _orderStatusFilter;
 
   void selectOrderStatusFilter(String f) {
