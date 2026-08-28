@@ -1,12 +1,12 @@
 <h1 align="center">ChoiceX — Admin Application</h1>
 
 <p align="center">
-  <img src="assets/images/new_One-removebg-preview.png" width="180" alt="ChoiceX Logo">
+  <img src="assets/images/Choice_.png" width="180" alt="ChoiceX Logo">
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/status-active-brightgreen">
-  <img src="https://img.shields.io/badge/platform-Web-blue">
+  <img src="https://img.shields.io/badge/platform-Web%20Only-blue">
   <img src="https://img.shields.io/badge/language-Dart-0175C2">
   <img src="https://img.shields.io/badge/backend-Firebase-FFCA28">
   <img src="https://img.shields.io/badge/license-private-lightgrey">
