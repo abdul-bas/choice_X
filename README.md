@@ -1,7 +1,7 @@
 <h1 align="center">ChoiceX — Admin Application</h1>
 
 <p align="center">
-  <img src="assets/images/Choice_.png" width="180" alt="ChoiceX Logo">
+  <img src="assets/images/new_One-removebg-preview.png" width="180" alt="ChoiceX Logo">
 </p>
 
 <p align="center">
@@ -177,6 +177,15 @@ dependencies:
   firebase_auth: ^6.3.0
   shared_preferences: ^2.5.5
 ```
+
+### Demo Access
+
+For testing/development purposes, use the following admin credentials to sign in:
+
+| Field | Value |
+|---|---|
+| Email | `admin@gmail.com` |
+| Password | `123456789` |
 
 ### Useful Commands
 
