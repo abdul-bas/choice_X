@@ -1,7 +1,7 @@
 <h1 align="center">ChoiceX — Admin Application</h1>
 
 <p align="center">
-  <img src="assets/images/Choice_.png" width="180" alt="ChoiceX Logo">
+  <img src="assets/images/new_One-removebg-preview.png" width="180" alt="ChoiceX Logo">
 </p>
 
 <p align="center">
