@@ -20,6 +20,8 @@ ChoiceX Admin is the control-center counterpart to the ChoiceX user and seller a
 
 This repository contains the admin (platform) application — the console used to oversee the entire marketplace: monitor sellers, users, orders, and revenue; manage returns and refunds; and control promotional content such as brands, categories, and coupons. It does not include any customer-facing shopping or seller-facing catalog/order-fulfillment functionality — those live in their respective apps.
 
+Like the ChoiceX Seller app, this admin console is a web-only Flutter application (not built for mobile/desktop targets).
+
 Admins authenticate securely, land on a dashboard summarizing total sellers, total users, revenue, and orders, and from there manage sellers, users, orders, returns/refunds, and promotions (brand, categories, coupon).
 
 See the platform. Govern the marketplace. Empower buyers and sellers alike.
